@@ -15,3 +15,6 @@ admin.site.register(Permission)
 admin.site.register(RolePermission)
 admin.site.register(EmployeePermission)
 admin.site.register(ActivityLog)
+admin.site.site_header = "AccessLens Administration"
+admin.site.site_title = "AccessLens"
+admin.site.index_title = "Administration"

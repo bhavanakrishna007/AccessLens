@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ title }} | AccessLens
+{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+    <div id="site-name">
+        <a href="{% url 'admin:index' %}" class="admin-brand">
+            ACCESS<span>LENS</span>
+        </a>
+
+        <div class="admin-subtitle">
+            ADMINISTRATION
+        </div>
+    </div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
