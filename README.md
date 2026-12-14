@@ -11,28 +11,43 @@ AccessLens features a security dashboard for monitoring access violations, manag
 ## Implementation 
 
 1. Clone the repository
+   
 git clone https://github.com/bhavanakrishna007/AccessLens.git
+
 cd AccessLens
 
 2. Set up the virtual environment
+   
 python -m venv venv
+
 venv\Scripts\activate
+
 pip install -r requirements.txt
 
 3. Configure environment variables
+   
 Create a .env file using .env.example as a reference.
+
 Generate a Django secret key:
+
 python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+
 Add the generated key to .env:
+
 DJANGO_SECRET_KEY=your_generated_secret_key
 
 4. Set up the database
+   
 python manage.py migrate
+
 python manage.py createsuperuser
+
 python seed_data.py
 
 5. Run the application
+   
 python manage.py runserver
+
 Visit http://127.0.0.1:8000/ and log in using your administrator credentials.
 
 ## Security Concepts Implemented
