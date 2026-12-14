@@ -1,0 +1,5 @@
+name,email,department,role,status,account_active,joined_date
+Ishita Rao,ishita.rao@nexora.example,HR,Employee,Active,True,2025-06-15
+Varun Kumar,varun.kumar@nexora.example,Finance,Manager,Active,True,2024-08-20
+Riya Sharma,riya.sharma@nexora.example,Engineering,Contractor,Active,True,2026-01-10
+Aman Verma,aman.verma@nexora.example,Marketing,Employee,Resigned,True,2024-05-12

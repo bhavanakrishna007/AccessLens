@@ -1,0 +1,7 @@
+name,department,sensitivity
+View Operations Reports,Operations,Low
+Edit Operations Reports,Operations,Medium
+Approve Vendor Contracts,Operations,High
+View Legal Documents,Legal,Medium
+Edit Legal Documents,Legal,High
+Approve Legal Contracts,Legal,High

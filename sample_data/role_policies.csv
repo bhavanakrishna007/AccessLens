@@ -1,0 +1,10 @@
+department,role,permission
+Operations,Employee,View Operations Reports
+Operations,Employee,Edit Operations Reports
+Operations,Manager,View Operations Reports
+Operations,Manager,Edit Operations Reports
+Operations,Manager,Approve Vendor Contracts
+Legal,Employee,View Legal Documents
+Legal,Manager,View Legal Documents
+Legal,Manager,Edit Legal Documents
+Legal,Manager,Approve Legal Contracts

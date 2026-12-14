@@ -1,0 +1,236 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Activity Logs | AccessLens{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <div>
+
+        <p class="section-label">
+            WORKSPACE / ACTIVITY LOGS
+        </p>
+
+        <h1>Activity Logs</h1>
+
+        <p class="page-description">
+            Monitor recorded employee activities and
+            access permission modifications.
+        </p>
+
+    </div>
+
+    <a href="{% url 'activity_logs' %}" class="audit-btn">
+        REFRESH LOGS
+    </a>
+
+</section>
+
+
+<!-- Activity summary -->
+
+<section class="audit-summary">
+
+    <div>
+
+        <p>RECORDED ACTIVITIES</p>
+
+        <h2>{{ total_logs|stringformat:"02d" }}</h2>
+
+    </div>
+
+    <div class="audit-summary-description">
+
+        <p>MONITORING SCOPE</p>
+
+        <span>
+            Permission assignments, revocations and
+            recorded employee identity changes.
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- Filters -->
+
+<section class="directory-controls">
+
+    <div class="search-container">
+
+        <label for="logSearch">
+            SEARCH ACTIVITY
+        </label>
+
+        <input type="text"
+               id="logSearch"
+               placeholder="Search employee or activity...">
+
+    </div>
+
+
+    <div class="filter-container">
+
+        <label for="logEmployeeFilter">
+            EMPLOYEE
+        </label>
+
+        <select id="logEmployeeFilter">
+
+            <option value="All">All Employees</option>
+
+            {% for employee in employees %}
+
+            <option value="{{ employee.id }}">
+                {{ employee.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+</section>
+
+
+<!-- Activity registry -->
+
+<section class="directory-section">
+
+    <div class="directory-heading">
+
+        <h2>Activity Registry</h2>
+
+        <span id="logCount">
+            {{ total_logs }} EVENTS
+        </span>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table class="employee-table activity-table">
+
+            <thead>
+
+                <tr>
+                    <th>EVENT ID</th>
+                    <th>TIMESTAMP</th>
+                    <th>EMPLOYEE</th>
+                    <th>ACTIVITY</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for log in logs %}
+
+                <tr class="activity-row"
+
+                    data-employee="{{ log.employee.id|default:'' }}"
+                    data-name="{{ log.employee.name|default:'Unknown Employee'|lower }}"
+                    data-action="{{ log.action|lower }}">
+
+
+                    <td>
+
+                        <span class="event-id">
+                            EVT-{{ log.id|stringformat:"04d" }}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <p class="log-date">
+                            {{ log.timestamp|date:"d M Y" }}
+                        </p>
+
+                        <p class="log-time">
+                            {{ log.timestamp|date:"H:i:s T" }}
+                        </p>
+
+                    </td>
+
+
+                    <td>
+
+                        {% if log.employee %}
+
+                        <p class="employee-name">
+                            {{ log.employee.name }}
+                        </p>
+
+                        <p class="employee-email">
+                            {{ log.employee.department }}
+                            / {{ log.employee.role }}
+                        </p>
+
+                        {% else %}
+
+                        <span class="employee-email">
+                            Unknown Employee
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <p class="log-action">
+                            {{ log.action }}
+                        </p>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="4">
+                        No activity records available.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div id="noActivityLogs" class="empty-state" hidden>
+
+        <h3>NO MATCHING ACTIVITIES</h3>
+
+        <p>Try changing your search or employee filter.</p>
+
+    </div>
+
+</section>
+
+
+<div class="findings-footer">
+
+    <span>IDENTITY ACTIVITY REGISTRY</span>
+
+    <span>NEXORA TECHNOLOGIES</span>
+
+</div>
+
+{% endblock %}

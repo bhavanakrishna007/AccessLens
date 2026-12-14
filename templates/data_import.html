@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+
+{% block title %}Data Import | AccessLens{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Data Import</h1>
+    </div>
+
+</div>
+
+
+<section class="import-section">
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="import-form"
+          id="dataImportForm">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+
+        <div class="form-field">
+
+            <label for="id_import_type">
+                Data Category
+            </label>
+
+            {{ form.import_type }}
+
+            {{ form.import_type.errors }}
+
+        </div>
+
+
+        <details class="csv-guide">
+
+            <summary>CSV FORMAT GUIDE</summary>
+
+            <div class="csv-instructions">
+
+                <span class="section-label">
+                    REQUIRED COLUMNS
+                </span>
+
+                <p id="csvColumns"></p>
+
+                <p id="csvDescription"
+                class="csv-description">
+                </p>
+
+            </div>
+
+        </details>
+
+
+        <div class="upload-area">
+
+            <h3>Select Dataset</h3>
+
+            <p>CSV FORMAT / MAXIMUM 5 MB</p>
+
+            {{ form.csv_file }}
+
+            <label for="id_csv_file"
+                   class="choose-file-btn">
+
+                CHOOSE FILE
+
+            </label>
+
+            <span id="selectedFile">
+                No file selected
+            </span>
+
+            {{ form.csv_file.errors }}
+
+        </div>
+
+
+        <div class="import-notice">
+
+            <span>IMPORT NOTICE</span>
+
+            <p>
+                Existing records may be updated during import.
+                Use trusted and authorized datasets only.
+            </p>
+
+            <p>
+                Outdated datasets may overwrite previous
+                remediation changes.
+            </p>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <button type="submit"
+                    class="audit-btn">
+
+                VALIDATE & IMPORT DATA
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+{% if error %}
+
+<section class="import-error">
+
+    <h3>IMPORT FAILED</h3>
+
+    <p>{{ error }}</p>
+
+    <small>
+        No records from this import were committed.
+    </small>
+
+</section>
+
+{% endif %}
+
+
+{% if result %}
+
+<section class="import-result">
+
+    <div class="import-heading">
+
+        <h2>Import Summary</h2>
+
+        <span>IMPORT SUCCESSFUL</span>
+
+    </div>
+
+
+    <div class="import-stats">
+
+        <div class="import-stat">
+
+            <span>RECORDS CREATED</span>
+
+            <h2>
+                {{ result.created|stringformat:"02d" }}
+            </h2>
+
+        </div>
+
+
+        <div class="import-stat">
+
+            <span>RECORDS UPDATED</span>
+
+            <h2>
+                {{ result.updated|stringformat:"02d" }}
+            </h2>
+
+        </div>
+
+
+        <div class="import-stat">
+
+            <span>RECORDS SKIPPED</span>
+
+            <h2>
+                {{ result.skipped|stringformat:"02d" }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="import-result-actions">
+
+        <a href="{% url 'security_audit' %}"
+           class="audit-btn">
+
+            REVIEW SECURITY FINDINGS
+
+        </a>
+
+        <a href="{% url 'data_import' %}"
+           class="secondary-btn">
+
+            IMPORT ANOTHER DATASET
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

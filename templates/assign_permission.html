@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Assign Permission | AccessLens{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Assign Permission</h1>
+        <p>Manage employee access permissions.</p>
+    </div>
+
+    <a href="{% url 'permissions' %}" class="secondary-btn">
+        BACK TO PERMISSIONS
+    </a>
+</div>
+
+<section class="assignment-section">
+
+    <form method="POST" class="assignment-form">
+
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <div class="form-field">
+            <label for="id_employee">EMPLOYEE</label>
+            {{ form.employee }}
+            {{ form.employee.errors }}
+        </div>
+
+        <div class="form-field">
+            <label for="id_permission">PERMISSION</label>
+            {{ form.permission }}
+            {{ form.permission.errors }}
+        </div>
+
+        <div class="form-field">
+            <label for="id_expiry_date">EXPIRATION DATE</label>
+            {{ form.expiry_date }}
+            {{ form.expiry_date.errors }}
+            <small>Leave empty for permanent access.</small>
+        </div>
+
+        <div class="assignment-note">
+            Permissions outside the approved role policy
+            will be flagged during the security audit.
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="audit-btn">
+                ASSIGN PERMISSION
+            </button>
+
+            <a href="{% url 'permissions' %}" class="secondary-btn">
+                CANCEL
+            </a>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

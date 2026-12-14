@@ -1,0 +1,2 @@
+name,email,department,role,status,account_active,joined_date
+Test Employee,test@nexora.example,UnknownDepartment,Employee,Active,True,2026-01-01

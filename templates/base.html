@@ -1,0 +1,188 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}AccessLens{% endblock %}
+    </title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="header-content">
+
+            <a href="{% url 'dashboard' %}"
+               class="brand">
+
+                ACCESS<span>LENS</span>
+
+                <small>
+                    IDENTITY & ACCESS SECURITY
+                </small>
+
+            </a>
+
+
+            <div class="workspace">
+
+                <span class="workspace-name">
+                    NEXORA TECHNOLOGIES
+                </span>
+
+                <div class="workspace-account">
+
+                    <span class="username">
+                        {{ request.user.username }}
+                    </span>
+
+                    <form method="POST"
+                          action="{% url 'logout' %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="logout-btn">
+
+                            LOGOUT
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navbar">
+
+            <a href="{% url 'dashboard' %}"
+               class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+
+                Overview
+
+            </a>
+
+
+            <a href="{% url 'employees' %}"
+               class="{% if request.resolver_match.url_name == 'employees' %}active{% endif %}">
+
+                Employees
+
+            </a>
+
+
+            <a href="{% url 'permissions' %}"
+               class="{% if request.resolver_match.url_name == 'permissions' or request.resolver_match.url_name == 'permission_matrix' or request.resolver_match.url_name == 'assign_permission' %}active{% endif %}">
+
+                Permissions
+
+            </a>
+
+
+            <a href="{% url 'security_audit' %}"
+               class="{% if request.resolver_match.url_name == 'security_audit' %}active{% endif %}">
+
+                Security Audit
+
+            </a>
+
+
+            <a href="{% url 'activity_logs' %}"
+               class="{% if request.resolver_match.url_name == 'activity_logs' %}active{% endif %}">
+
+                Activity Logs
+
+            </a>
+
+
+            <a href="{% url 'data_import' %}"
+               class="{% if request.resolver_match.url_name == 'data_import' %}active{% endif %}">
+
+                Data Import
+
+            </a>
+
+
+            <a href="{% url 'admin:index' %}"
+               class="admin-link">
+
+                Administration
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="main-content">
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for message in messages %}
+
+                <div class="message {{ message.tags }}">
+
+                    {{ message }}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <footer class="footer">
+
+        <span>ACCESSLENS / V1.0</span>
+
+        <span>IDENTITY & ACCESS GOVERNANCE</span>
+
+        <span>DEMO ENVIRONMENT</span>
+
+    </footer>
+
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

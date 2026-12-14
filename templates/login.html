@@ -1,0 +1,130 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Authentication | AccessLens</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body class="login-body">
+
+    <main class="login-container">
+
+        <div class="login-brand">
+
+            <h1>ACCESS<span>LENS</span></h1>
+
+            <p>IDENTITY & ACCESS SECURITY</p>
+
+        </div>
+
+
+        <section class="login-panel">
+
+            <p class="section-label">
+                NEXORA TECHNOLOGIES / AUTHENTICATION
+            </p>
+
+            <h2>Sign In</h2>
+
+            <p class="login-description">
+                Enter your credentials to continue.
+            </p>
+
+
+            {% if error %}
+
+            <div class="login-error">
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+
+
+            <form method="POST" class="login-form">
+
+                {% csrf_token %}
+
+
+                <div class="form-field">
+
+                    <label for="username">USERNAME</label>
+
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Enter username"
+                           autocomplete="username"
+                           required>
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="password">PASSWORD</label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Enter password"
+                           autocomplete="current-password"
+                           required>
+
+                </div>
+
+
+                <button type="submit"
+                        class="login-btn">
+
+                    AUTHENTICATE
+
+                </button>
+
+            </form>
+
+
+            <div class="login-notice">
+
+                AUTHORIZED PERSONNEL ONLY
+
+            </div>
+
+        </section>
+
+
+        <p class="login-footer">
+
+            ACCESSLENS / V1.0 | DEMO ENVIRONMENT
+
+        </p>
+
+    </main>
+
+</body>
+
+</html>

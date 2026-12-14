@@ -1,0 +1,265 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Employees | AccessLens{% endblock %}
+
+{% block content %}
+
+
+<section class="page-heading">
+
+    <div>
+        <h1>Employee Directory</h1>
+    </div>
+
+    <a href="{% url 'admin:core_employee_add' %}"
+       class="audit-btn">
+        ADD EMPLOYEE
+    </a>
+
+</section>
+
+
+<!-- Employee search and filters -->
+
+<section class="directory-controls">
+
+    <div class="search-container">
+
+        <label for="employeeSearch">
+            SEARCH EMPLOYEES
+        </label>
+
+        <input type="text"
+               id="employeeSearch"
+               placeholder="Search name or email...">
+
+    </div>
+
+
+    <div class="filter-container">
+
+        <label for="departmentFilter">
+            DEPARTMENT
+        </label>
+
+        <select id="departmentFilter">
+
+            <option value="All">All Departments</option>
+
+            {% for department in departments %}
+
+            <option value="{{ department.name }}">
+                {{ department.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <div class="filter-container">
+
+        <label for="roleFilter">
+            ROLE
+        </label>
+
+        <select id="roleFilter">
+
+            <option value="All">All Roles</option>
+
+            {% for value, label in roles %}
+
+            <option value="{{ value }}">
+                {{ label }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <div class="filter-container">
+
+        <label for="statusFilter">
+            EMPLOYMENT STATUS
+        </label>
+
+        <select id="statusFilter">
+
+            <option value="All">All Statuses</option>
+
+            {% for value, label in statuses %}
+
+            <option value="{{ value }}">
+                {{ label }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+</section>
+
+
+<!-- Employee records -->
+
+<section class="directory-section">
+
+    <div class="directory-heading">
+
+        <h2>Registered Identities</h2>
+
+        <span id="employeeCount">
+            {{ employee_count }} EMPLOYEES
+        </span>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table class="employee-table">
+
+            <thead>
+
+                <tr>
+                    <th>EMPLOYEE</th>
+                    <th>DEPARTMENT</th>
+                    <th>ROLE</th>
+                    <th>EMPLOYMENT</th>
+                    <th>ACCOUNT ACCESS</th>
+                    <th>ACTION</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for employee in employees %}
+
+                <tr class="employee-row
+                    {% if employee.status != 'Active' and employee.account_active %}
+                    flagged-row
+                    {% endif %}"
+
+                    data-name="{{ employee.name|lower }}"
+                    data-email="{{ employee.email|lower }}"
+                    data-department="{{ employee.department.name }}"
+                    data-role="{{ employee.role }}"
+                    data-status="{{ employee.status }}">
+
+
+                    <td>
+
+                        <p class="employee-name">
+                            {{ employee.name }}
+                        </p>
+
+                        <p class="employee-email">
+                            {{ employee.email }}
+                        </p>
+
+                    </td>
+
+
+                    <td>{{ employee.department.name }}</td>
+
+                    <td>{{ employee.role }}</td>
+
+
+                    <td>
+
+                        <span class="employment-status {{ employee.status|lower }}">
+                            {{ employee.status }}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        {% if employee.account_active %}
+
+                            {% if employee.status != 'Active' %}
+
+                            <span class="account-status flagged">
+                                ACTIVE / FLAGGED
+                            </span>
+
+                            {% else %}
+
+                            <span class="account-status enabled">
+                                ENABLED
+                            </span>
+
+                            {% endif %}
+
+                        {% else %}
+
+                        <span class="account-status inactive">
+                            DISABLED
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <a href="{% url 'admin:core_employee_change' employee.id %}"
+                           class="record-link">
+                            EDIT RECORD
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6">
+                        No employee records available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div id="noEmployees" class="empty-state" hidden>
+
+        <h3>NO MATCHING EMPLOYEES</h3>
+
+        <p>
+            Try changing your search or filter selections.
+        </p>
+
+    </div>
+
+</section>
+
+
+<div class="findings-footer">
+
+    <span>EMPLOYEE IDENTITY REGISTRY</span>
+
+    <span>NEXORA TECHNOLOGIES</span>
+
+</div>
+
+
+{% endblock %}

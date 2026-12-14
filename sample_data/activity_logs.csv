@@ -1,0 +1,6 @@
+employee_email,action,timestamp
+ishita.rao@nexora.example,Employee account created,2025-06-15T09:00:00+05:30
+ishita.rao@nexora.example,View Salaries permission assigned,2026-01-10T11:30:00+05:30
+varun.kumar@nexora.example,Create Payments permission assigned,2026-01-12T10:15:00+05:30
+riya.sharma@nexora.example,Temporary document permission assigned,2026-01-10T14:00:00+05:30
+aman.verma@nexora.example,Employment status changed to Resigned,2026-02-15T16:30:00+05:30

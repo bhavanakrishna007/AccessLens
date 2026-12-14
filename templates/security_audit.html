@@ -1,0 +1,214 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Security Audit | AccessLens{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <div>
+        <h1>Security Audit</h1>
+    </div>
+
+    <a href="{% url 'security_audit' %}" class="audit-btn">
+        RUN SECURITY AUDIT
+    </a>
+
+</section>
+
+
+<!-- Audit information -->
+
+<section class="audit-summary">
+
+    <div>
+
+        <p>DETECTED VIOLATIONS</p>
+
+        <h2>{{ total_findings }}</h2>
+
+    </div>
+
+    <div class="audit-summary-description">
+
+        <p>AUDIT SCOPE</p>
+
+        <span>
+            Employee identities, account status,
+            role policies and permission assignments.
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- Audit filters -->
+
+<section class="directory-controls">
+
+    <div class="search-container">
+
+        <label for="auditSearch">
+            SEARCH FINDINGS
+        </label>
+
+        <input type="text"
+               id="auditSearch"
+               placeholder="Search employee or violation...">
+
+    </div>
+
+
+    <div class="filter-container">
+
+        <label for="auditSeverityFilter">
+            SEVERITY
+        </label>
+
+        <select id="auditSeverityFilter">
+
+            <option value="All">All Severities</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+
+        </select>
+
+    </div>
+
+
+    <div class="filter-container">
+
+        <label for="detectionFilter">
+            DETECTION TYPE
+        </label>
+
+        <select id="detectionFilter">
+
+            <option value="All">All Detections</option>
+
+            {% for detection in detection_types %}
+
+            <option value="{{ detection }}">
+                {{ detection }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+</section>
+
+
+<!-- Security findings -->
+
+<section class="directory-section">
+
+    <div class="directory-heading">
+
+        <h2>Security Findings</h2>
+
+        <span id="auditCount">
+            {{ total_findings }} FINDINGS
+        </span>
+
+    </div>
+
+
+    <div class="findings-list">
+
+        {% for item in findings %}
+
+        <article class="finding audit-finding {{ item.severity|lower }}"
+
+                 data-severity="{{ item.severity }}"
+                 data-type="{{ item.type }}"
+                 data-employee="{{ item.employee|lower }}"
+                 data-description="{{ item.description|lower }}">
+
+
+            <div class="finding-header">
+
+                <div class="finding-title">
+
+                    <h3>{{ item.type|upper }}</h3>
+
+                    <p class="finding-reference">
+                        REF: AL-{{ forloop.counter|stringformat:"03d" }}
+                        / {{ item.employee }}
+                    </p>
+
+                </div>
+
+
+                <span class="severity-label">
+                    {{ item.severity|upper }}
+                </span>
+
+            </div>
+
+
+            <p class="finding-description">
+                {{ item.description }}
+            </p>
+
+
+            <div class="finding-actions">
+
+                <a href="{% url 'employees' %}?search={{ item.employee|urlencode }}"
+                   class="investigate-link">
+                    VIEW EMPLOYEE
+                </a>
+
+                <a href="{% url 'permissions' %}?search={{ item.employee|urlencode }}"
+                   class="investigate-link">
+                    REVIEW PERMISSIONS
+                </a>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-state">
+
+            <h3>NO SECURITY VIOLATIONS DETECTED</h3>
+
+            <p>
+                No violations were identified by the
+                current security audit rules.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div id="noAuditFindings" class="empty-state" hidden>
+
+        <h3>NO MATCHING FINDINGS</h3>
+
+        <p>Try changing your search or filters.</p>
+
+    </div>
+
+</section>
+
+
+<div class="findings-footer">
+
+    <span>ACCESS SECURITY AUDIT</span>
+
+    <span>NEXORA TECHNOLOGIES</span>
+
+</div>
+
+{% endblock %}

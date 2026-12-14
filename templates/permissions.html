@@ -1,0 +1,337 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Permissions | AccessLens{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <div>
+        <h1>Access Permissions</h1>
+    </div>
+
+    <div class="permission-actions">
+
+        <a href="{% url 'permission_matrix' %}"
+        class="secondary-btn">
+            ROLE MATRIX
+        </a>
+
+        <a href="{% url 'assign_permission' %}"
+        class="audit-btn">
+            ASSIGN PERMISSION
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Permission overview -->
+
+<section class="permission-summary">
+
+    <div>
+        <span>TOTAL ASSIGNMENTS</span>
+        <h2>{{ total_assignments }}</h2>
+    </div>
+
+    <div>
+        <span>ACTIVE ASSIGNMENTS</span>
+        <h2>{{ active_assignments }}</h2>
+    </div>
+
+</section>
+
+
+<!-- Filters -->
+
+<section class="directory-controls">
+
+    <div class="search-container">
+
+        <label for="permissionSearch">
+            SEARCH PERMISSIONS
+        </label>
+
+        <input type="text"
+               id="permissionSearch"
+               placeholder="Search permission or employee...">
+
+    </div>
+
+
+    <div class="filter-container">
+
+        <label for="permissionEmployeeFilter">
+            EMPLOYEE
+        </label>
+
+        <select id="permissionEmployeeFilter">
+
+            <option value="All">All Employees</option>
+
+            {% for employee in employees %}
+
+            <option value="{{ employee.id }}">
+                {{ employee.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <div class="filter-container">
+
+        <label for="policyFilter">
+            POLICY STATUS
+        </label>
+
+        <select id="policyFilter">
+
+            <option value="All">All Policies</option>
+            <option value="Approved">Approved</option>
+            <option value="Unapproved">Unapproved</option>
+
+        </select>
+
+    </div>
+
+</section>
+
+
+<!-- Permission registry -->
+
+<section class="directory-section">
+
+    <div class="directory-heading">
+
+        <h2>Permission Registry</h2>
+
+        <span id="permissionCount">
+            {{ total_assignments }} ASSIGNMENTS
+        </span>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table class="employee-table permission-table">
+
+            <thead>
+
+                <tr>
+                    <th>EMPLOYEE</th>
+                    <th>PERMISSION</th>
+                    <th>SENSITIVITY</th>
+                    <th>EXPIRY DATE</th>
+                    <th>ROLE POLICY</th>
+                    <th>ACCESS STATUS</th>
+                    <th>ACTION</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                {% with item=record.assignment %}
+
+                <tr class="permission-row"
+
+                    data-employee="{{ item.employee.id }}"
+                    data-name="{{ item.employee.name|lower }}"
+                    data-permission="{{ item.permission.name|lower }}"
+                    data-policy="{% if record.approved %}Approved{% else %}Unapproved{% endif %}">
+
+
+                    <!-- Employee details -->
+
+                    <td>
+
+                        <p class="employee-name">
+                            {{ item.employee.name }}
+                        </p>
+
+                        <p class="employee-email">
+                            {{ item.employee.department }}
+                            / {{ item.employee.role }}
+                        </p>
+
+                    </td>
+
+
+                    <!-- Permission details -->
+
+                    <td>
+
+                        <p class="employee-name">
+                            {{ item.permission.name }}
+                        </p>
+
+                        <p class="employee-email">
+                            {{ item.permission.department }}
+                        </p>
+
+                    </td>
+
+
+                    <!-- Sensitivity -->
+
+                    <td>
+
+                        <span class="sensitivity {{ item.permission.sensitivity|lower }}">
+                            {{ item.permission.sensitivity|upper }}
+                        </span>
+
+                    </td>
+
+
+                    <!-- Expiration date -->
+
+                    <td>
+
+                        {% if item.expiry_date %}
+
+                            {{ item.expiry_date|date:"d M Y" }}
+
+                        {% else %}
+
+                            Permanent
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- Role policy -->
+
+                    <td>
+
+                        {% if record.approved %}
+
+                        <span class="policy-approved">
+                            APPROVED
+                        </span>
+
+                        {% else %}
+
+                        <span class="policy-unapproved">
+                            UNAPPROVED
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- Access status -->
+
+                    <td>
+
+                        {% if not item.is_active %}
+
+                        <span class="account-status inactive">
+                            REVOKED
+                        </span>
+
+                        {% elif record.expired %}
+
+                        <span class="account-status flagged">
+                            EXPIRED / ACTIVE
+                        </span>
+
+                        {% elif not item.employee.account_active %}
+
+                        <span class="account-status inactive">
+                            ACCOUNT DISABLED
+                        </span>
+
+                        {% else %}
+
+                        <span class="account-status enabled">
+                            ACTIVE
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- Revoke permission action -->
+
+                    <td>
+
+                        {% if item.is_active %}
+
+                        <form method="POST"
+                              action="{% url 'revoke_permission' item.id %}"
+                              class="revoke-form">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="revoke-btn">
+                                REVOKE
+                            </button>
+
+                        </form>
+
+                        {% else %}
+
+                        <span class="unavailable-action">
+                            REVOKED
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endwith %}
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7">
+                        No permission assignments found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Empty search results -->
+
+    <div id="noPermissions" class="empty-state" hidden>
+
+        <h3>NO MATCHING PERMISSIONS</h3>
+
+        <p>Try changing your search or filters.</p>
+
+    </div>
+
+</section>
+
+
+<div class="findings-footer">
+
+    <span>ACCESS PERMISSION REGISTRY</span>
+
+    <span>ROLE-BASED ACCESS CONTROL</span>
+
+</div>
+
+{% endblock %}

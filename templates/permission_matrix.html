@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block title %}Permission Matrix | AccessLens{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <div>
+
+        <p class="section-label">
+            WORKSPACE / PERMISSIONS / ROLE MATRIX
+        </p>
+
+        <h1>Role-Based Permission Matrix</h1>
+
+        <p class="page-description">
+            Review authorized access policies across
+            organizational departments and employee roles.
+        </p>
+
+    </div>
+
+    <a href="{% url 'permissions' %}" class="back-link">
+        BACK TO PERMISSIONS
+    </a>
+
+</section>
+
+
+<!-- Department selection -->
+
+<section class="directory-controls">
+
+    <form method="GET" class="matrix-filter">
+
+        <div class="filter-container">
+
+            <label for="matrixDepartment">
+                SELECT DEPARTMENT
+            </label>
+
+            <select name="department"
+                    id="matrixDepartment"
+                    onchange="this.form.submit()">
+
+                {% for department in departments %}
+
+                <option value="{{ department.id }}"
+                    {% if department == selected_department %}
+                        selected
+                    {% endif %}>
+
+                    {{ department.name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+<!-- Permission matrix -->
+
+<section class="directory-section">
+
+    <div class="directory-heading">
+
+        <h2>{{ selected_department.name }} Access Policy</h2>
+
+        <span>ROLE-BASED ACCESS CONTROL</span>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table class="employee-table matrix-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>PERMISSION</th>
+
+                    {% for value, label in roles %}
+
+                    <th>{{ label|upper }}</th>
+
+                    {% endfor %}
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for row in matrix %}
+
+                <tr>
+
+                    <td>
+
+                        <p class="employee-name">
+                            {{ row.permission.name }}
+                        </p>
+
+                        <p class="employee-email">
+                            {{ row.permission.sensitivity }}
+                            Sensitivity
+                        </p>
+
+                    </td>
+
+
+                    {% for access in row.role_access %}
+
+                    <td>
+
+                        {% if access.allowed %}
+
+                        <span class="matrix-allowed">
+                            ALLOWED
+                        </span>
+
+                        {% else %}
+
+                        <span class="matrix-denied">
+                            DENIED
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    {% endfor %}
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="5">
+                        No permission policies available.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<div class="matrix-legend">
+
+    <div>
+
+        <span class="matrix-allowed">ALLOWED</span>
+
+        <p>Permission authorized under the role policy.</p>
+
+    </div>
+
+    <div>
+
+        <span class="matrix-denied">DENIED</span>
+
+        <p>Permission not authorized under the role policy.</p>
+
+    </div>
+
+</div>
+
+
+<div class="findings-footer">
+
+    <span>ROLE POLICY REGISTRY</span>
+
+    <span>NEXORA TECHNOLOGIES</span>
+
+</div>
+
+{% endblock %}

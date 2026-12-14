@@ -1,0 +1,8 @@
+employee_email,permission,expiry_date,is_active
+ishita.rao@nexora.example,View Employee Records,,True
+ishita.rao@nexora.example,View Salaries,,True
+varun.kumar@nexora.example,View Salaries,,True
+varun.kumar@nexora.example,Approve Payments,,True
+varun.kumar@nexora.example,Create Payments,,True
+riya.sharma@nexora.example,View Technical Documents,2026-01-15,True
+aman.verma@nexora.example,View Campaigns,,True

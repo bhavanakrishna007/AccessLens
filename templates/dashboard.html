@@ -1,0 +1,169 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Overview | AccessLens{% endblock %}
+
+{% block content %}
+
+
+<!-- Page heading -->
+
+<section class="page-heading">
+
+    <div>
+        <h1>Security Overview</h1>
+    </div>
+
+    <a href="{% url 'dashboard' %}" class="audit-btn">
+        RUN SECURITY AUDIT
+    </a>
+
+</section>
+
+
+<!-- Employee and permission overview -->
+
+<section class="overview">
+
+    <div class="stat">
+        <p>TOTAL EMPLOYEES</p>
+        <h2>{{ total_employees|stringformat:"02d" }}</h2>
+        <small>Registered identities</small>
+    </div>
+
+    <div class="stat">
+        <p>ACTIVE ACCOUNTS</p>
+        <h2>{{ active_accounts|stringformat:"02d" }}</h2>
+        <small>Enabled accounts</small>
+    </div>
+
+    <div class="stat">
+        <p>TOTAL PERMISSIONS</p>
+        <h2>{{ total_permissions|stringformat:"02d" }}</h2>
+        <small>Available access rights</small>
+    </div>
+
+    <div class="stat finding-stat">
+        <p>SECURITY FINDINGS</p>
+        <h2>{{ total_findings|stringformat:"02d" }}</h2>
+        <small>Detected policy violations</small>
+    </div>
+
+</section>
+
+
+<!-- Security findings -->
+
+<section class="findings-section">
+
+    <div class="findings-heading">
+
+        <div>
+
+            <p class="section-label">
+                01 / AUDIT OUTPUT
+            </p>
+
+            <h2>Security Findings</h2>
+
+            <p class="page-description">
+                Detected access violations requiring review.
+            </p>
+
+        </div>
+
+        <div class="filter-container">
+
+            <label for="severityFilter">
+                FILTER BY SEVERITY
+            </label>
+
+            <select id="severityFilter">
+
+                <option value="All">All Severities</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <div class="findings-list" id="findingsList">
+
+        {% for item in findings %}
+
+        <article class="finding {{ item.severity|lower }}"
+                 data-severity="{{ item.severity }}">
+
+            <div class="finding-header">
+
+                <div class="finding-title">
+
+                    <h3>{{ item.type|upper }}</h3>
+
+                    <p class="finding-reference">
+                        REF: AL-{{ forloop.counter|stringformat:"03d" }}
+                        /
+                        {{ item.employee }}
+                    </p>
+
+                </div>
+
+                <span class="severity-label">
+                    {{ item.severity|upper }}
+                </span>
+
+            </div>
+
+
+            <p class="finding-description">
+                {{ item.description }}
+            </p>
+        </article>
+
+        {% empty %}
+
+        <div class="empty-state">
+
+            <h3>NO SECURITY FINDINGS</h3>
+
+            <p>
+                No violations were detected during the current audit.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div id="noResults" class="empty-state" hidden>
+
+        <h3>NO MATCHING FINDINGS</h3>
+
+        <p>
+            No findings match the selected severity.
+        </p>
+
+    </div>
+
+
+    <div class="findings-footer">
+
+        <span id="findingsCount">
+            {{ total_findings }} FINDINGS DETECTED
+        </span>
+
+        <span>ACCESS POLICY AUDIT</span>
+
+    </div>
+
+</section>
+
+
+{% endblock %}
