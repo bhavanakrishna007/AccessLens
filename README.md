@@ -1,9 +1,7 @@
 # AccessLens
 
-AccessLens is an Identity and Access Management (IAM) auditing tool built to detect access control violations, unnecessary permissions, and security risks in a simulated corporate environment.
-
-It helps administrators monitor employee access, identify security issues, and manage permissions based on organizational role policies
-
+AccessLens demonstrates how organizations can audit employee access permissions, identify security risks such as orphaned accounts, excessive privileges and privilege creep, and generate actionable findings for administrators to review and remediate.
+ 
 ## Features
 
 AccessLens features a security dashboard for monitoring access violations, managing employee identities, and assigning or revoking permissions through RBAC. It includes automated security detection, severity-based findings, search and filtering, activity logging, CSV imports with validation and rollback, and staff-only authentication.
